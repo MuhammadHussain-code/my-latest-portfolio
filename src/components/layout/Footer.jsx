@@ -57,7 +57,7 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative mt-20 pt-20 pb-10 border-t border-slate-200 dark:border-slate-800">
+    <footer id="contact" className="relative mt-20 pt-20 pb-10 border-t border-slate-200 dark:border-slate-800">
       {/* Decorative gradient */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-px bg-gradient-to-r from-transparent via-accent-500/50 to-transparent" />
 
