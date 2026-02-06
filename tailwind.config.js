@@ -61,6 +61,7 @@ export default {
         'float': 'float 6s ease-in-out infinite',
         'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
         'gradient-x': 'gradientX 3s ease infinite',
+        'spotlight': 'spotlight 2.2s ease 0.2s 1 forwards',
       },
       keyframes: {
         fadeIn: {
@@ -98,6 +99,10 @@ export default {
         gradientX: {
           '0%, 100%': { backgroundPosition: '0% 50%' },
           '50%': { backgroundPosition: '100% 50%' },
+        },
+        spotlight: {
+          '0%': { opacity: '0', transform: 'translate(-24%, -10%) scale(0.85)' },
+          '100%': { opacity: '1', transform: 'translate(0%, 0%) scale(1)' },
         },
       },
       backgroundImage: {

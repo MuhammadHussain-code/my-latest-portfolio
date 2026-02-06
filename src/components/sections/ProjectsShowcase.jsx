@@ -47,7 +47,7 @@ const ProjectsShowcase = ({ limit, showViewAll = false }) => {
   };
 
   return (
-    <section className="py-20 lg:py-32">
+    <section id="projects" className="py-20 lg:py-32">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div

@@ -368,3 +368,36 @@
   opacity: 0;
   transition: opacity 300ms;
 }
+
+/* ============================================
+   Spline + Spotlight Utilities
+   ============================================ */
+.loader {
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 9999px;
+  border: 3px solid rgba(148, 163, 184, 0.3);
+  border-top-color: rgb(56, 189, 248);
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .loader {
+    animation: none;
+  }
+
+  .animate-spotlight {
+    animation: none !important;
+    opacity: 0.5;
+  }
+}
