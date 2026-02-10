@@ -4,7 +4,8 @@ import { FiGithub, FiLinkedin, FiTwitter } from 'react-icons/fi';
 import { TbBrandFiverr } from 'react-icons/tb';
 import { useForm } from 'react-hook-form';
 
-const EMAIL = 'muhammadhussain99100@gmail.com';
+const EMAIL = import.meta.env.VITE_CONTACT_EMAIL;
+const PHONE = import.meta.env.VITE_CONTACT_PHONE;
 
 const contactInfo = [
   {
@@ -16,8 +17,8 @@ const contactInfo = [
   {
     icon: FiPhone,
     label: 'Phone',
-    value: '+92 342 3589874',
-    href: 'http://wa.me/+923423589874',
+    value: PHONE,
+    href: `https://wa.me/${PHONE?.replace(/\D/g, '')}`,
   },
 ];
 
