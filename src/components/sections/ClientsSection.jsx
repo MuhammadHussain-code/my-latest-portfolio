@@ -25,12 +25,14 @@ const clients = [
     name: 'Code Shock',
     image: codeShock,
     type: 'image',
+    maxWidth: '160px',
   },
   {
     id: 4,
     name: 'Bestimate',
     image: beta,
     type: 'image',
+    maxWidth: '100px',
   },
 ];
 
@@ -76,7 +78,7 @@ const ClientsSection = () => {
                     src={client.image}
                     alt={client.name}
                     className="max-w-full max-h-full object-contain transition-all duration-300 group-hover:scale-110"
-                    style={{ maxWidth: client.name === 'Code Shock' ? '160px' : '100px' }}
+                    style={{ maxWidth: client.maxWidth }}
                   />
                 )}
               </div>
