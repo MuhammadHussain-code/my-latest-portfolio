@@ -1,5 +1,14 @@
 {
   "projects": {
     "default": "mh-portfolio-c65e6"
-  }
+  },
+  "targets": {
+    "mh-portfolio-c65e6": {
+      "hosting": {
+        "live": ["m-hussain-portfolio"],
+        "redirect": ["muhammad-hussain-d66c5"]
+      }
+    }
+  },
+  "etags": {}
 }

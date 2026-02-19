@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { FiMail, FiPhone, FiSend } from 'react-icons/fi';
 import { FiGithub, FiLinkedin, FiTwitter } from 'react-icons/fi';
@@ -24,7 +25,7 @@ const contactInfo = [
 const socialLinks = [
   { icon: TbBrandFiverr, url: 'https://www.fiverr.com/hussain_code', label: 'Fiverr' },
   { icon: FiGithub, url: 'https://github.com/MuhammadHussain-code', label: 'GitHub' },
-  { icon: FiLinkedin, url: 'https://linkedin.com/in/muhammad-hussain-834b38a0', label: 'LinkedIn' },
+  { icon: FiLinkedin, url: 'https://pk.linkedin.com/in/mhussain007', label: 'LinkedIn' },
   { icon: FiTwitter, url: 'https://twitter.com/@muhammad3221', label: 'Twitter' },
 ];
 
@@ -41,6 +42,37 @@ const pageVariants = {
 };
 
 const Contact = () => {
+  useEffect(() => {
+    const scriptId = 'linkedin-profile-badge-script';
+    const renderBadge = () => {
+      if (window.IN?.parse) {
+        window.IN.parse();
+      }
+    };
+
+    const existingScript = document.getElementById(scriptId);
+    if (existingScript) {
+      if (window.IN?.parse) {
+        window.IN.parse();
+      } else {
+        existingScript.addEventListener('load', renderBadge);
+        return () => existingScript.removeEventListener('load', renderBadge);
+      }
+      return undefined;
+    }
+
+    const script = document.createElement('script');
+    script.id = scriptId;
+    script.src = 'https://platform.linkedin.com/badges/js/profile.js';
+    script.async = true;
+    script.defer = true;
+    script.type = 'text/javascript';
+    script.addEventListener('load', renderBadge);
+    document.body.appendChild(script);
+
+    return () => script.removeEventListener('load', renderBadge);
+  }, []);
+
   const {
     register,
     handleSubmit,
@@ -157,6 +189,27 @@ const Contact = () => {
                     <link.icon className="w-5 h-5" />
                   </motion.a>
                 ))}
+              </div>
+
+              <div className="mt-6 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700/50 p-4">
+                <div
+                  className="badge-base LI-profile-badge"
+                  data-locale="en_US"
+                  data-size="medium"
+                  data-theme="light"
+                  data-type="VERTICAL"
+                  data-vanity="mhussain007"
+                  data-version="v1"
+                >
+                  <a
+                    className="badge-base__link LI-simple-link"
+                    href="https://pk.linkedin.com/in/mhussain007?trk=profile-badge"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Muhammad Hussain
+                  </a>
+                </div>
               </div>
             </motion.div>
 

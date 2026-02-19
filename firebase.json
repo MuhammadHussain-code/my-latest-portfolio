@@ -1,17 +1,27 @@
 {
-  "hosting": {
-    "public": "dist",
-    "site": "m-hussain-portfolio",
-    "ignore": [
-      "firebase.json",
-      "**/.*",
-      "**/node_modules/**"
-    ],
-    "rewrites": [
-      {
-        "source": "**",
-        "destination": "/index.html"
-      }
-    ]
-  }
+  "hosting": [
+    {
+      "target": "live",
+      "public": "dist",
+      "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+      "rewrites": [
+        {
+          "regex": "^/([^/.]+/)*[^/.]*$",
+          "destination": "/index.html"
+        }
+      ]
+    },
+    {
+      "target": "redirect",
+      "public": "dist",
+      "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+      "redirects": [
+        {
+          "source": "**",
+          "destination": "https://muhammad-hussain.com",
+          "type": 301
+        }
+      ]
+    }
+  ]
 }

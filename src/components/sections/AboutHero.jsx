@@ -43,9 +43,9 @@ const AboutHero = () => {
               {/* Decorative elements */}
               <div className="absolute -inset-4 bg-gradient-to-r from-accent-500/20 to-secondary-500/20 rounded-3xl blur-2xl opacity-60" />
               
-              <div className="mt-16 relative rounded-2xl overflow-hidden shadow-2xl">
+              <div className="mt-16 relative rounded-2xl shadow-2xl">
                 <img
-                  src="https://lh3.googleusercontent.com/d/1KiwYpXcH6Dt79IAwZVQU8NqYEoirf0Bp=w1000"
+                  src="/dp.png"
                   alt="Muhammad Hussain"
                   className="w-full h-auto"
                 />
@@ -54,7 +54,7 @@ const AboutHero = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent" />
                 
                 {/* Name badge */}
-                <div className="absolute bottom-6 left-6 right-6">
+                <div className="absolute md:bottom-6 -bottom-10 left-6 right-6 z-10">
                   <div className="glass-card p-4">
                     <h3 className="text-lg font-display text-slate-900 dark:text-white">Muhammad Hussain</h3>
                     <p className="text-sm text-slate-800 dark:text-slate-400">Software Engineer</p>
