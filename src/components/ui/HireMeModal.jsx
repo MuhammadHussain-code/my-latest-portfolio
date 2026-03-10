@@ -78,14 +78,27 @@ const HireMeModal = ({ onClose }) => {
           <form onSubmit={handleSubmit(onSubmit)} className="p-6 space-y-5">
             {/* Name Field */}
             <div>
+              <label
+                htmlFor="modal-name"
+                className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1"
+              >
+                Name
+              </label>
               <input
+                id="modal-name"
                 type="text"
                 placeholder="Your name"
                 className="input-field"
+                aria-invalid={!!errors.name}
+                aria-describedby={errors.name ? 'modal-name-error' : undefined}
                 {...register('name', { required: true })}
               />
               {errors.name && (
-                <span className="text-sm text-red-500 mt-1">
+                <span
+                  id="modal-name-error"
+                  className="text-sm text-red-500 mt-1"
+                  role="alert"
+                >
                   Name is required
                 </span>
               )}
@@ -93,14 +106,27 @@ const HireMeModal = ({ onClose }) => {
 
             {/* Email Field */}
             <div>
+              <label
+                htmlFor="modal-email"
+                className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1"
+              >
+                Email
+              </label>
               <input
+                id="modal-email"
                 type="email"
                 placeholder="Your email"
                 className="input-field"
+                aria-invalid={!!errors.email}
+                aria-describedby={errors.email ? 'modal-email-error' : undefined}
                 {...register('email', { required: true })}
               />
               {errors.email && (
-                <span className="text-sm text-red-500 mt-1">
+                <span
+                  id="modal-email-error"
+                  className="text-sm text-red-500 mt-1"
+                  role="alert"
+                >
                   Email is required
                 </span>
               )}
@@ -108,8 +134,19 @@ const HireMeModal = ({ onClose }) => {
 
             {/* Project Type Field */}
             <div>
+              <label
+                htmlFor="modal-subject"
+                className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1"
+              >
+                Project Type
+              </label>
               <select
+                id="modal-subject"
                 className="input-field"
+                aria-invalid={!!errors.subject}
+                aria-describedby={
+                  errors.subject ? 'modal-subject-error' : undefined
+                }
                 {...register('subject', { required: true })}
               >
                 <option value="">Select project type</option>
@@ -120,7 +157,11 @@ const HireMeModal = ({ onClose }) => {
                 ))}
               </select>
               {errors.subject && (
-                <span className="text-sm text-red-500 mt-1">
+                <span
+                  id="modal-subject-error"
+                  className="text-sm text-red-500 mt-1"
+                  role="alert"
+                >
                   Please select a project type
                 </span>
               )}
@@ -128,14 +169,29 @@ const HireMeModal = ({ onClose }) => {
 
             {/* Message Field */}
             <div>
+              <label
+                htmlFor="modal-message"
+                className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1"
+              >
+                Message
+              </label>
               <textarea
+                id="modal-message"
                 placeholder="Project description"
                 rows={4}
                 className="input-field resize-none"
+                aria-invalid={!!errors.message}
+                aria-describedby={
+                  errors.message ? 'modal-message-error' : undefined
+                }
                 {...register('message', { required: true })}
               />
               {errors.message && (
-                <span className="text-sm text-red-500 mt-1">
+                <span
+                  id="modal-message-error"
+                  className="text-sm text-red-500 mt-1"
+                  role="alert"
+                >
                   Message is required
                 </span>
               )}
