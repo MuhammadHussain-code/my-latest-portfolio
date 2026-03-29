@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { FiX, FiSend } from 'react-icons/fi';
 import { useForm } from 'react-hook-form';
@@ -17,6 +18,17 @@ const HireMeModal = ({ onClose }) => {
     handleSubmit,
     formState: { errors },
   } = useForm();
+
+  // Handle Escape key to close modal
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [onClose]);
 
   const onSubmit = (data) => {
     // Create mailto link with form data
@@ -78,14 +90,20 @@ const HireMeModal = ({ onClose }) => {
           <form onSubmit={handleSubmit(onSubmit)} className="p-6 space-y-5">
             {/* Name Field */}
             <div>
+              <label htmlFor="name" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+                Name <span className="text-red-500">*</span>
+              </label>
               <input
+                id="name"
                 type="text"
                 placeholder="Your name"
                 className="input-field"
+                aria-invalid={errors.name ? 'true' : 'false'}
+                aria-describedby={errors.name ? 'name-error' : undefined}
                 {...register('name', { required: true })}
               />
               {errors.name && (
-                <span className="text-sm text-red-500 mt-1">
+                <span id="name-error" role="alert" className="text-sm text-red-500 mt-1 block">
                   Name is required
                 </span>
               )}
@@ -93,14 +111,20 @@ const HireMeModal = ({ onClose }) => {
 
             {/* Email Field */}
             <div>
+              <label htmlFor="email" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+                Email <span className="text-red-500">*</span>
+              </label>
               <input
+                id="email"
                 type="email"
                 placeholder="Your email"
                 className="input-field"
+                aria-invalid={errors.email ? 'true' : 'false'}
+                aria-describedby={errors.email ? 'email-error' : undefined}
                 {...register('email', { required: true })}
               />
               {errors.email && (
-                <span className="text-sm text-red-500 mt-1">
+                <span id="email-error" role="alert" className="text-sm text-red-500 mt-1 block">
                   Email is required
                 </span>
               )}
@@ -108,8 +132,14 @@ const HireMeModal = ({ onClose }) => {
 
             {/* Project Type Field */}
             <div>
+              <label htmlFor="subject" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+                Project Type <span className="text-red-500">*</span>
+              </label>
               <select
+                id="subject"
                 className="input-field"
+                aria-invalid={errors.subject ? 'true' : 'false'}
+                aria-describedby={errors.subject ? 'subject-error' : undefined}
                 {...register('subject', { required: true })}
               >
                 <option value="">Select project type</option>
@@ -120,7 +150,7 @@ const HireMeModal = ({ onClose }) => {
                 ))}
               </select>
               {errors.subject && (
-                <span className="text-sm text-red-500 mt-1">
+                <span id="subject-error" role="alert" className="text-sm text-red-500 mt-1 block">
                   Please select a project type
                 </span>
               )}
@@ -128,14 +158,20 @@ const HireMeModal = ({ onClose }) => {
 
             {/* Message Field */}
             <div>
+              <label htmlFor="message" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+                Message <span className="text-red-500">*</span>
+              </label>
               <textarea
+                id="message"
                 placeholder="Project description"
                 rows={4}
                 className="input-field resize-none"
+                aria-invalid={errors.message ? 'true' : 'false'}
+                aria-describedby={errors.message ? 'message-error' : undefined}
                 {...register('message', { required: true })}
               />
               {errors.message && (
-                <span className="text-sm text-red-500 mt-1">
+                <span id="message-error" role="alert" className="text-sm text-red-500 mt-1 block">
                   Message is required
                 </span>
               )}
