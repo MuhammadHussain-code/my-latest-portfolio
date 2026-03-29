@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { FiX, FiSend } from 'react-icons/fi';
 import { useForm } from 'react-hook-form';
 
-const EMAIL = 'muhammadhussain99100@gmail.com';
+const EMAIL = import.meta.env.VITE_CONTACT_EMAIL;
 
 const selectOptions = [
   'Web Application',
