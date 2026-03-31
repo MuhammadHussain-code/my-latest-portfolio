@@ -66,6 +66,7 @@ const HireMeModal = ({ onClose }) => {
               What project are you looking for?
             </h3>
             <button
+              type="button"
               onClick={onClose}
               className="p-2 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
               aria-label="Close modal"
@@ -78,10 +79,18 @@ const HireMeModal = ({ onClose }) => {
           <form onSubmit={handleSubmit(onSubmit)} className="p-6 space-y-5">
             {/* Name Field */}
             <div>
+              <label
+                htmlFor="modal-name"
+                className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1"
+              >
+                Name
+              </label>
               <input
+                id="modal-name"
                 type="text"
                 placeholder="Your name"
                 className="input-field"
+                aria-invalid={errors.name ? "true" : "false"}
                 {...register('name', { required: true })}
               />
               {errors.name && (
@@ -93,10 +102,18 @@ const HireMeModal = ({ onClose }) => {
 
             {/* Email Field */}
             <div>
+              <label
+                htmlFor="modal-email"
+                className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1"
+              >
+                Email
+              </label>
               <input
+                id="modal-email"
                 type="email"
                 placeholder="Your email"
                 className="input-field"
+                aria-invalid={errors.email ? "true" : "false"}
                 {...register('email', { required: true })}
               />
               {errors.email && (
@@ -108,8 +125,16 @@ const HireMeModal = ({ onClose }) => {
 
             {/* Project Type Field */}
             <div>
+              <label
+                htmlFor="modal-subject"
+                className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1"
+              >
+                Project Type
+              </label>
               <select
+                id="modal-subject"
                 className="input-field"
+                aria-invalid={errors.subject ? "true" : "false"}
                 {...register('subject', { required: true })}
               >
                 <option value="">Select project type</option>
@@ -128,10 +153,18 @@ const HireMeModal = ({ onClose }) => {
 
             {/* Message Field */}
             <div>
+              <label
+                htmlFor="modal-message"
+                className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1"
+              >
+                Message
+              </label>
               <textarea
+                id="modal-message"
                 placeholder="Project description"
                 rows={4}
                 className="input-field resize-none"
+                aria-invalid={errors.message ? "true" : "false"}
                 {...register('message', { required: true })}
               />
               {errors.message && (

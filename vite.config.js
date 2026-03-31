@@ -15,6 +15,9 @@ export default defineConfig({
       '@images': path.resolve(__dirname, './src/images'),
     },
   },
+  esbuild: {
+    drop: ['console', 'debugger'],
+  },
   build: {
     rollupOptions: {
       output: {
@@ -25,13 +28,6 @@ export default defineConfig({
       },
     },
     sourcemap: false,
-    minify: 'terser',
-    terserOptions: {
-      compress: {
-        drop_console: true,
-        drop_debugger: true,
-      },
-    },
   },
   server: {
     port: 3000,
