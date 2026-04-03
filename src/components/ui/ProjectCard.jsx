@@ -1,12 +1,15 @@
 import { useState, useRef } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useMotionValue, useSpring } from 'framer-motion';
 import { FiExternalLink, FiFolder } from 'react-icons/fi';
 
 const ProjectCard = ({ project, index }) => {
   const [isHovered, setIsHovered] = useState(false);
   const cardRef = useRef(null);
-  const [rotateX, setRotateX] = useState(0);
-  const [rotateY, setRotateY] = useState(0);
+  const rotateX = useMotionValue(0);
+  const rotateY = useMotionValue(0);
+
+  const springRotateX = useSpring(rotateX, { stiffness: 300, damping: 30 });
+  const springRotateY = useSpring(rotateY, { stiffness: 300, damping: 30 });
 
   const handleMouseMove = (e) => {
     if (!cardRef.current) return;
@@ -20,13 +23,13 @@ const ProjectCard = ({ project, index }) => {
     const rotateXValue = ((mouseY - centerY) / (rect.height / 2)) * -8;
     const rotateYValue = ((mouseX - centerX) / (rect.width / 2)) * 8;
     
-    setRotateX(rotateXValue);
-    setRotateY(rotateYValue);
+    rotateX.set(rotateXValue);
+    rotateY.set(rotateYValue);
   };
 
   const handleMouseLeave = () => {
-    setRotateX(0);
-    setRotateY(0);
+    rotateX.set(0);
+    rotateY.set(0);
     setIsHovered(false);
   };
 
@@ -59,12 +62,9 @@ const ProjectCard = ({ project, index }) => {
         className="block h-full"
         style={{
           transformStyle: 'preserve-3d',
+          rotateX: springRotateX,
+          rotateY: springRotateY,
         }}
-        animate={{
-          rotateX: rotateX,
-          rotateY: rotateY,
-        }}
-        transition={{ type: 'spring', stiffness: 300, damping: 30 }}
       >
         <div className="relative h-full bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-500 border border-slate-100 dark:border-slate-700/50 group">
           {/* Image Container */}
